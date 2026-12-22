@@ -146,11 +146,13 @@ class admin_controller
 			'contact_admin_info_flags',
 		]);
 
-		$contact_admin_reasons			= $contact_admin_data['contactadmin_reasons'];
-		$contact_admin_info				= $contact_admin_data['contact_admin_info'];
-		$contact_admin_info_uid			= $contact_admin_data['contact_admin_info_uid'];
-		$contact_admin_info_bitfield	= $contact_admin_data['contact_admin_info_bitfield'];
-		$contact_admin_info_flags		= $contact_admin_data['contact_admin_info_flags'];
+		// A row can be missing on some boards; use the migrations' defaults.
+		// Saving the settings writes every row again.
+		$contact_admin_reasons			= $contact_admin_data['contactadmin_reasons'] ?? '';
+		$contact_admin_info				= $contact_admin_data['contact_admin_info'] ?? '';
+		$contact_admin_info_uid			= $contact_admin_data['contact_admin_info_uid'] ?? '';
+		$contact_admin_info_bitfield	= $contact_admin_data['contact_admin_info_bitfield'] ?? '';
+		$contact_admin_info_flags		= $contact_admin_data['contact_admin_info_flags'] ?? (OPTION_FLAG_BBCODE | OPTION_FLAG_SMILIES | OPTION_FLAG_LINKS);
 
 		$contact_method_email = $contact_method_pm = $contact_method_post = '';
 		foreach ($this->contact_constants as $key => $value)
